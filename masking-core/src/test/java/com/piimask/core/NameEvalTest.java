@@ -94,6 +94,9 @@ class NameEvalTest {
                         break;
                     }
                     int close = l.indexOf("]]", open);
+                    if (close < 0) {
+                        throw new IllegalStateException(resource + " " + (i + 1) + "번째 줄: [[ 에 맞는 ]] 가 없음");
+                    }
                     text.append(l, k, open);
                     int start = text.length();
                     text.append(l, open + 2, close);
@@ -299,6 +302,23 @@ class NameEvalTest {
             assertTrue(on.get("negative").predicted <= negativeFp, "오탐 유도 문장 오탐: " + on.get("negative").fpLines);
         }
     }
+
+    /**
+     * 모델 보류셋: 3단계 합성 데이터 생성기를 만들기 전에 작성. 여기서는 2단계 규칙 베이스라인만 잰다(모델 비교 기준).
+     * 규칙도 모델도 이 파일을 보고 고치지 않는다. 첫 측정(2026-10-29): 전체 R 0.437 P 0.969, 약한 단서 R 0.40, 오탐 유도 오탐 1. 기준선은 그보다 조금 낮게.
+     */
+    @Test
+    void model_holdout_rule_baseline() throws IOException {
+        List<Sample> samples = markedFile("/eval/names-holdout-model.txt");
+        assertTrue(samples.size() >= 150, "모델 보류셋 문장 수: " + samples.size());
+        Map<String, Score> on = report("모델 보류셋(규칙 베이스라인)", samples);
+        // 오탐 유도 오탐 허용치는 측정값 그대로(새 오탐이 하나라도 생기면 실패하도록 일부러 여유 없음)
+        MODEL_HOLDOUT_RULE_BASELINE.check(on);
+        assertTrue(on.get("전체").recall() >= 0.40, "전체 Recall: " + on.get("전체"));
+        assertTrue(on.get("strong").recall() >= 0.65, "강한 단서 Recall: " + on.get("strong"));
+    }
+
+    private static final Baseline MODEL_HOLDOUT_RULE_BASELINE = new Baseline(0.35, 0.90, 1);
 
     /** 이름 없는 상담 발화(리뷰 중 작성, 오탐을 고치며 본 개발용): 점수화가 만든 오탐 수를 본다 */
     @Test

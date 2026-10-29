@@ -19,3 +19,9 @@ masking-ui/*.tsbuildinfo
 
 # portable MariaDB binaries and data (run.cmd)
 .local/
+
+# 학습 환경·생성 데이터·모델 산출물(스크립트만 커밋)
+train/.venv/
+train/out/
+train/__pycache__/
+*.onnx
