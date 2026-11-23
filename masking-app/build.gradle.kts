@@ -8,6 +8,7 @@ plugins {
 dependencies {
     implementation(platform(SpringBootPlugin.BOM_COORDINATES))
     implementation(project(":masking-core"))
+    implementation(project(":masking-model"))
 
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
     implementation("org.springframework.boot:spring-boot-starter-jdbc")
@@ -29,6 +30,9 @@ dependencies {
 // ---------------------------------------------------------------
 tasks.named<Test>("test") {
     useJUnitPlatform { excludeTags("integration") }
+    // 학습된 이름 모델 폴더가 있으면 모델 설정 API 테스트도 돈다(없으면 건너뜀). 기본 train/out/model
+    systemProperty("piimask.test.model.dir",
+        (findProperty("modelDir") as String?) ?: rootProject.layout.projectDirectory.dir("train/out/model").asFile.path)
     // 보안 테스트의 메타 DB(H2)를 매번 새로 만든다
     doFirst { delete(layout.buildDirectory.dir("test-data")) }
 }

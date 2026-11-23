@@ -1,0 +1,4 @@
+vocab.txt: KoELECTRA v3 어휘(monologg/koelectra-small-v3-discriminator), Apache License 2.0.
+https://github.com/monologg/KoELECTRA
+
+tokenizer-golden.jsonl: train/train_ner.py 가 HuggingFace 토크나이저로 만든 골든 출력. 문장은 합성 생성기(train/gen_synth.py)의 가짜 문장과 경계 사례.

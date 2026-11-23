@@ -260,6 +260,8 @@ public class LabelService {
         }
         names.add(NameRuleDetector.SCORE_DETECTOR);
         names.add(NameRuleDetector.CONTEXT_DETECTOR);
+        // 모델을 켰을 때 단 라벨은 모델을 끈 뒤에도 지울·다시 달 수 있어야 한다
+        names.add(com.piimask.model.ModelDetector.NAME);
         return names;
     }
 

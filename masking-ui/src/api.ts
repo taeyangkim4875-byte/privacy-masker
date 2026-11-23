@@ -296,6 +296,25 @@ async function call<T>(method: string, path: string, body?: unknown, form?: URLS
   return (text ? JSON.parse(text) : undefined) as T
 }
 
+/** 이름 인식 모델 상태(원문 없음) */
+export interface ModelStatus {
+  available: boolean
+  error: string | null
+  name: string | null
+  version: string | null
+  sha256: string | null
+  maxLength: number | null
+  defaultThreshold: number | null
+  enabled: boolean
+  threshold: number | null
+  effectiveThreshold: number | null
+  loadedAt: string | null
+  updatedBy: string | null
+  updatedAt: string | null
+  modelDir: string
+  active: boolean
+}
+
 export const api = {
   // 로그인·계정
   me: () => call<UserView>('GET', '/api/auth/me'),
@@ -349,6 +368,9 @@ export const api = {
   addDictionary: (kind: DictKind, terms: string[]) =>
     call<{ added: number; skipped: number }>('POST', '/api/dictionary', { kind, terms }),
   deleteDictionary: (id: number) => call<void>('DELETE', `/api/dictionary/${id}`),
+  model: () => call<ModelStatus>('GET', '/api/model'),
+  updateModel: (enabled: boolean, threshold: number | null) => call<ModelStatus>('PUT', '/api/model', { enabled, threshold }),
+  reloadModel: () => call<ModelStatus>('POST', '/api/model/reload'),
 
   detect: (text: string, entities: EntityCode[], policies: Record<string, PolicyCode>) =>
     call<{ masked: string; spans: SpanView[]; elapsedMicros: number }>('POST', '/api/detect', { text, entities, policies }),

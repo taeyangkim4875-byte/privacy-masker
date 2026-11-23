@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api, type DictionaryView, type DictKind } from '../api'
 import type { Notify } from '../App'
+import ModelPanel from './ModelPanel'
 
 const KIND_LABEL: Record<DictKind, string> = { EXCEPT: '예외어', FORCE: '추가 탐지어' }
 
@@ -131,6 +132,7 @@ export default function Dictionary({ notify }: { notify: Notify }) {
           </div>
         </form>
       </div>
+      <ModelPanel notify={notify} />
     </>
   )
 }

@@ -72,6 +72,10 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.DELETE, "/api/labels/*").hasRole(CONFIGURER)
                         // 이름 사전(추가 탐지어는 실명일 수 있어 조회도 설정자만)
                         .requestMatchers("/api/dictionary", "/api/dictionary/**").hasRole(CONFIGURER)
+                        // 이름 인식 모델: 상태(버전·임계값)는 설정자·감사자, 켜기·임계값·다시 불러오기는 설정자
+                        .requestMatchers(HttpMethod.GET, "/api/model").hasAnyRole(CONFIGURER, AUDITOR)
+                        .requestMatchers(HttpMethod.PUT, "/api/model").hasRole(CONFIGURER)
+                        .requestMatchers(HttpMethod.POST, "/api/model/reload").hasRole(CONFIGURER)
                         // 감사·계정
                         .requestMatchers(HttpMethod.GET, "/api/audit").hasAnyRole(AUDITOR, ADMIN)
                         .requestMatchers("/api/users", "/api/users/**").hasRole(ADMIN)

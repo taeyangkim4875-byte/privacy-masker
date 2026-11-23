@@ -51,6 +51,9 @@ FILLER_WORDS = {w for f in FILLERS for w in f.split()} | {'네', '아', '음', '
 MAX_ATTEMPTS_PER_ROW = 50
 FILLER_SHARE = 0.25
 SLOT_NEGATIVE_SHARE = 0.3  # 하드 네거티브 중 "이름 자리에 일반어" 문장 비율
+# 나머지 하드 네거티브 중 짧은 일반어 발화(negative_short: "{WORD}인데요" 처럼 자기소개와 꼴이 같은 문장) 비율.
+# 1차 학습에서 개발용 평가셋의 "일반어 + 인데요" 꼴 오탐이 많아 넣었다(보류셋은 보지 않음)
+SHORT_NEGATIVE_SHARE = 0.4
 DIGITS = '공일이삼사오육칠팔구'
 SHAPE_MIN_CONTEXT = 6
 
@@ -99,6 +102,8 @@ def load_templates(path=TEMPLATES):
         k, _, v = h.partition('=')
         hints.setdefault(k.strip(), []).append(v.strip())
     lists = {k[5:]: v for k, v in sections.items() if k.startswith('list:')}
+    if 'WORD2' in lists:
+        lists['WORD'] = list(dict.fromkeys(lists['WORD'] + lists.pop('WORD2')))
     sections = {k: v for k, v in sections.items() if not k.startswith('list:')}
     for k, items in sections.items():
         for t in items:
@@ -322,6 +327,9 @@ def generate(n, rnd, nm, sections, lists, hints, neg_ratio, banned_long, shapes=
             if slot_neg and rnd.random() < SLOT_NEGATIVE_SHARE:
                 ex = render(rnd.choice(slot_neg), rnd, nm, lists, hints, as_negative=True)
                 ex['kind'] = 'slot_negative'
+            elif sections.get('negative_short') and rnd.random() < SHORT_NEGATIVE_SHARE:
+                ex = render(rnd.choice(sections['negative_short']), rnd, nm, lists, hints)
+                ex['kind'] = 'negative_short'
             else:
                 ex = render(rnd.choice(sections['negative']), rnd, nm, lists, hints)
                 ex['kind'] = 'negative'

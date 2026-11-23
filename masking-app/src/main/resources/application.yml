@@ -29,6 +29,11 @@ spring:
 piimask:
   # 메타 DB 파일과 마스터키 파일 위치
   data-dir: ${PIIMASK_DATA_DIR:./data}
+  # 이름 인식 모델 폴더(model.onnx, vocab.txt, model.properties). 없으면 모델 없이 동작. 켜기는 화면(이름 사전 > 이름 인식 모델)
+  model:
+    dir: ${PIIMASK_MODEL_DIR:${piimask.data-dir}/models/name-ner}
+    # 추론 하나에 쓰는 CPU 스레드 수
+    threads: ${PIIMASK_MODEL_THREADS:2}
   # 최초 관리자(선택): 계정이 하나도 없을 때 첫 기동에서 이 값으로 만든다. 없으면 data-dir/setup.token 으로 화면에서 설정
   admin:
     username: ${PIIMASK_ADMIN_USER:}

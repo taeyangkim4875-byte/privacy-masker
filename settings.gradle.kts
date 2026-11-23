@@ -1,3 +1,3 @@
 rootProject.name = "pii-masker"
 
-include("masking-core", "masking-app")
+include("masking-core", "masking-model", "masking-app")

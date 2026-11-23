@@ -200,3 +200,16 @@ CREATE TABLE IF NOT EXISTS span_label (
     -- 같은 자리에는 라벨 하나(이름 아님·놓침을 동시에 달 수 없음). 원천이 바뀐 라벨은 다시 달면 덮어쓴다(LabelService)
     CONSTRAINT uq_span_label_pos UNIQUE (connection_id, source_table, pk_value, column_name, start_pos, end_pos)
 );
+
+-- 이름 인식 모델 설정(행 하나, id = 1). 모델 파일은 piimask.model.dir 폴더(저장소·메타 DB 밖)
+-- loaded_*: 마지막으로 불러온 모델 파일의 버전·SHA-256(무결성 확인값). threshold 가 NULL 이면 모델 기본값
+CREATE TABLE IF NOT EXISTS model_setting (
+    id             INT PRIMARY KEY,
+    enabled        BOOLEAN      DEFAULT FALSE NOT NULL,
+    threshold      DOUBLE,
+    loaded_version VARCHAR(100),
+    loaded_sha256  VARCHAR(64),
+    loaded_at      TIMESTAMP,
+    updated_by     VARCHAR(100),
+    updated_at     TIMESTAMP
+);

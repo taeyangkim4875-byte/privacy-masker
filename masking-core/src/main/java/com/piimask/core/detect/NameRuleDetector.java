@@ -468,6 +468,14 @@ public final class NameRuleDetector implements Detector {
         return c >= '가' && c <= '힣';
     }
 
+    /**
+     * 다른 이름 탐지기(모델)의 스팬에도 이 사전의 예외어를 적용한다. 규칙 스팬과 같은 기준
+     * (예외어 자리 안에 완전히 든 스팬, "*X" 끝 글자로 끝나는 스팬, "공" 이 든 숫자 음절만의 스팬을 버림)
+     */
+    public List<Span> applyExceptions(String text, List<Span> spans) {
+        return spans.isEmpty() ? spans : withoutExceptions(text, spans);
+    }
+
     /** 예외어가 나온 자리 안에 완전히 들어가는 스팬과 "*X" 끝 글자로 끝나는 스팬을 버린다 */
     private List<Span> withoutExceptions(String text, List<Span> spans) {
         List<int[]> hits = exceptions.find(text, false);
